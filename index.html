@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>John Doe | CEO & Tech Visionary</title>
+    <style>
+      :root {
+        --primary: #0f0c29;
+        --secondary: #302b63;
+        --accent: #00f5ff;
+        --neon: #ff00c8;
+        --light: #ffffff;
+        --text: #e2e8f0;
+        --glass: rgba(255, 255, 255, 0.08);
+        --glass-border: rgba(255, 255, 255, 0.1);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* RESET & BASE */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        background-color: var(--primary);
+        color: var(--text);
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        line-height: 1.6;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      section {
+        width: 100%;
+        padding: 80px 0;
+        position: relative;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 24px;
+      }
+
+      /* NAVIGATION */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        background: rgba(15, 12, 41, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--glass-border);
+        height: 70px;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: var(--light);
+        text-decoration: none;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        cursor: pointer;
+        display: block;
+        background: none;
+        border: none;
+        z-index: 1001;
+      }
+
+      .hamburger span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        background: var(--light);
+        margin: 6px 0;
+        transition: var(--transition);
+      }
+
+      /* MOBILE MENU */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: var(--secondary);
+        padding: 100px 40px;
+        transition: var(--transition);
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .mobile-menu.active {
+        right: 0;
+      }
+
+      .mobile-menu a {
+        color: var(--light);
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: 500;
+      }
+
+      /* HERO SECTION */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background:
+          linear-gradient(rgba(15, 12, 41, 0.8), rgba(15, 12, 41, 0.9)),
+          url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070")
+            center/cover no-repeat;
+        padding-top: 70px;
+      }
+
+      .hero-content h1 {
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        line-height: 1.1;
+        margin-bottom: 20px;
+        background: linear-gradient(to right, #fff, var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-content p {
+        font-size: clamp(1rem, 4vw, 1.5rem);
+        max-width: 700px;
+        margin: 0 auto 30px;
+        color: var(--text);
+        opacity: 0.9;
+      }
+
+      .typewriter {
+        color: var(--accent);
+        border-right: 2px solid var(--accent);
+        padding-right: 5px;
+        animation: blink 0.75s step-end infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          border-color: transparent;
+        }
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 14px 32px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: var(--primary);
+      }
+
+      .btn-primary:hover {
+        box-shadow: 0 0 20px var(--accent);
+        transform: translateY(-2px);
+      }
+
+      /* ABOUT SECTION */
+      .about-grid {
+        display: grid;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .about-image {
+        background: var(--glass);
+        border-radius: 20px;
+        padding: 10px;
+        border: 1px solid var(--glass-border);
+      }
+
+      .about-image img {
+        border-radius: 15px;
+        width: 100%;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        color: var(--light);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .section-title::after {
+        content: "";
+        height: 1px;
+        flex-grow: 1;
+        background: var(--glass-border);
+      }
+
+      /* TIMELINE */
+      .timeline {
+        position: relative;
+        padding-left: 30px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: var(--glass-border);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 40px;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -35px;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 4px solid var(--primary);
+      }
+
+      .timeline-date {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+      }
+
+      .timeline-content h3 {
+        color: var(--light);
+        margin-bottom: 5px;
+      }
+
+      /* SKILLS */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .skill-card {
+        background: var(--glass);
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid var(--glass-border);
+      }
+
+      .skill-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--secondary));
+        width: 0;
+        transition: width 1.5s ease-in-out;
+      }
+
+      /* PROJECTS */
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .project-card {
+        background: var(--glass);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--glass-border);
+        transition: var(--transition);
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--accent);
+      }
+
+      .project-img {
+        height: 200px;
+        background: var(--secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .project-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .project-card:hover .project-img img {
+        transform: scale(1.05);
+      }
+
+      .project-info {
+        padding: 25px;
+      }
+
+      /* CONTACT */
+      .contact-content {
+        display: grid;
+        gap: 40px;
+      }
+
+      .contact-form {
+        background: var(--glass);
+        padding: 40px;
+        border-radius: 20px;
+        border: 1px solid var(--glass-border);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        color: var(--accent);
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px 16px;
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--glass-border);
+        border-radius: 8px;
+        color: #fff;
+        outline: none;
+        transition: var(--transition);
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: var(--accent);
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 60px 0 30px;
+        border-top: 1px solid var(--glass-border);
+      }
+
+      .footer-grid {
+        display: grid;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-links a {
+        width: 40px;
+        height: 40px;
+        background: var(--glass);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: var(--light);
+        transition: var(--transition);
+      }
+
+      .social-links a:hover {
+        background: var(--accent);
+        color: var(--primary);
+        transform: translateY(-3px);
+      }
+
+      .social-links svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+
+      /* ANIMATIONS */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 0.8s all ease-out;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* RESPONSIVE QUERIES */
+      @media (min-width: 768px) {
+        .nav-links {
+          display: flex;
+          gap: 30px;
+        }
+
+        .nav-links a {
+          color: var(--light);
+          text-decoration: none;
+          font-weight: 500;
+          font-size: 0.95rem;
+          transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+          color: var(--accent);
+        }
+
+        .hamburger {
+          display: none;
+        }
+
+        .about-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .contact-content {
+          grid-template-columns: 1fr 1.5fr;
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        section {
+          padding: 120px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <div class="container">
+        <div class="nav-content">
+          <a href="#" class="logo">JOHN<span>DOE</span></a>
+          <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Work</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <p>Strategic Leader & Technologist</p>
+          <h1>John Doe</h1>
+          <p>
+            CEO of <span class="typewriter" id="typewriter">ABC Company</span>
+          </p>
+          <div style="margin-top: 20px">
+            <a href="#contact" class="btn btn-primary">Initiate Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image reveal">
+            <img
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974"
+              alt="John Doe"
+            />
+          </div>
+          <div class="about-info reveal">
+            <h2 class="section-title">The Visionary</h2>
+            <p style="margin-bottom: 20px">
+              With over 15 years of excellence in the tech industry, I bridge
+              the gap between complex engineering and strategic business growth.
+              From architecting scalable systems as a Senior Engineer to leading
+              ABC Company as CEO, my journey is defined by innovation and
+              precision.
+            </p>
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px"
+            >
+              <div>
+                <h4 style="color: var(--accent)">Education</h4>
+                <p>MTECH, Harvard University</p>
+                <p>BE, Harvard University</p>
+              </div>
+              <div>
+                <h4 style="color: var(--accent)">Experience</h4>
+                <p>15+ Years</p>
+                <p>Enterprise Tech</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" style="background: rgba(0, 0, 0, 0.2)">
+      <div class="container">
+        <h2 class="section-title reveal">Career Path</h2>
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <div class="timeline-date">2019 - PRESENT</div>
+            <div class="timeline-content">
+              <h3>CEO</h3>
+              <p style="color: var(--accent)">ABC Company</p>
+              <p>
+                Driving digital transformation and global market expansion.
+                Leading a team of 500+ professionals toward next-gen SaaS
+                solutions.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2009 - 2019</div>
+            <div class="timeline-content">
+              <h3>Senior Software Engineer</h3>
+              <p style="color: var(--accent)">Tech Giant Inc.</p>
+              <p>
+                Architected high-availability cloud infrastructure and mentored
+                engineering leads. Specialized in distributed systems and
+                performance optimization.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title reveal">Competencies</h2>
+        <div class="skills-grid reveal">
+          <div class="skill-card">
+            <div class="skill-header">
+              <span>Strategic Leadership</span>
+              <span>95%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-width="95%"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-header">
+              <span>System Architecture</span>
+              <span>90%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-width="90%"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-header">
+              <span>Product Strategy</span>
+              <span>88%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-width="88%"></div>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-header">
+              <span>Operational Excellence</span>
+              <span>92%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-width="92%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" style="background: rgba(0, 0, 0, 0.2)">
+      <div class="container">
+        <h2 class="section-title reveal">Key Initiatives</h2>
+        <div class="project-grid">
+          <div class="project-card reveal">
+            <div class="project-img">
+              <img
+                src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072"
+                alt="Project 1"
+              />
+            </div>
+            <div class="project-info">
+              <h3>Nexus Cloud Engine</h3>
+              <p>
+                A unified cloud management platform reducing operational
+                overhead by 40%.
+              </p>
+            </div>
+          </div>
+          <div class="project-card reveal">
+            <div class="project-img">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070"
+                alt="Project 2"
+              />
+            </div>
+            <div class="project-info">
+              <h3>Vision AI Analytics</h3>
+              <p>
+                Enterprise-grade predictive modeling for supply chain
+                resilience.
+              </p>
+            </div>
+          </div>
+          <div class="project-card reveal">
+            <div class="project-img">
+              <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070"
+                alt="Project 3"
+              />
+            </div>
+            <div class="project-info">
+              <h3>SecureCore Protocol</h3>
+              <p>
+                Zero-trust security framework implemented for Fortune 500
+                clients.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title reveal">Get In Touch</h2>
+        <div class="contact-content">
+          <div class="reveal">
+            <h3>Let's Collaborate</h3>
+            <p style="margin: 20px 0">
+              Available for strategic consulting, speaking engagements, and
+              executive partnerships.
+            </p>
+            <p><strong>Email:</strong> john.doe@abc-corp.com</p>
+            <p><strong>Location:</strong> Silicon Valley, CA</p>
+          </div>
+          <form class="contact-form reveal">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your Name" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="email@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea rows="5" placeholder="Your Inquiry..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#" class="logo">JOHN<span>DOE</span></a>
+            <p style="margin-top: 15px; opacity: 0.7">
+              Defining the future of technology and leadership through
+              innovation.
+            </p>
+          </div>
+          <div>
+            <h4 style="margin-bottom: 15px">Navigation</h4>
+            <ul style="list-style: none; opacity: 0.7">
+              <li>
+                <a href="#about" style="color: inherit; text-decoration: none"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#experience"
+                  style="color: inherit; text-decoration: none"
+                  >Experience</a
+                >
+              </li>
+              <li>
+                <a href="#skills" style="color: inherit; text-decoration: none"
+                  >Skills</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin-bottom: 15px">Connect</h4>
+            <div class="social-links">
+              <a href="#">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                  />
+                </svg>
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                  />
+                </svg>
+              </a>
+              <a href="#">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.045 4.126H5.078z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            text-align: center;
+            opacity: 0.5;
+            font-size: 0.8rem;
+            margin-top: 20px;
+          "
+        >
+          &copy; 2024 John Doe. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // MOBILE MENU LOGIC
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuLinks = mobileMenu.querySelectorAll("a");
+
+      hamburger.addEventListener("click", () => {
+        mobileMenu.classList.toggle("active");
+        hamburger.querySelectorAll("span").forEach((s, i) => {
+          if (mobileMenu.classList.contains("active")) {
+            if (i === 0)
+              s.style.transform = "rotate(45deg) translate(5px, 6px)";
+            if (i === 1) s.style.opacity = "0";
+            if (i === 2)
+              s.style.transform = "rotate(-45deg) translate(5px, -6px)";
+          } else {
+            s.style.transform = "none";
+            s.style.opacity = "1";
+          }
+        });
+      });
+
+      menuLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("active");
+          hamburger.querySelectorAll("span").forEach((s) => {
+            s.style.transform = "none";
+            s.style.opacity = "1";
+          });
+        });
+      });
+
+      // TYPEWRITER EFFECT
+      const text = "ABC Company";
+      const target = document.getElementById("typewriter");
+      let index = 0;
+      let isDeleting = false;
+
+      function type() {
+        const current = text.substring(0, index);
+        target.textContent = current;
+
+        if (!isDeleting && index < text.length) {
+          index++;
+          setTimeout(type, 150);
+        } else if (isDeleting && index > 0) {
+          index--;
+          setTimeout(type, 100);
+        } else {
+          isDeleting = !isDeleting;
+          setTimeout(type, 1000);
+        }
+      }
+      type();
+
+      // REVEAL ON SCROLL
+      const revealElements = document.querySelectorAll(".reveal");
+      const observerOptions = {
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+
+            // Trigger skill bars specifically
+            const progressBars =
+              entry.target.querySelectorAll(".progress-fill");
+            progressBars.forEach((bar) => {
+              bar.style.width = bar.getAttribute("data-width");
+            });
+          }
+        });
+      }, observerOptions);
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+
+      // CONTACT FORM MOCK
+      document
+        .querySelector(".contact-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          const btn = e.target.querySelector("button");
+          const originalText = btn.textContent;
+          btn.textContent = "Transmission Sent...";
+          btn.style.background = "#00ff00";
+          btn.style.color = "#000";
+          e.target.reset();
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = "var(--accent)";
+            btn.style.color = "var(--primary)";
+          }, 3000);
+        });
+    </script>
+  </body>
+</html>
